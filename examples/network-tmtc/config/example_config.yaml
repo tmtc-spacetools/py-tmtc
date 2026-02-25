@@ -1,0 +1,43 @@
+# TMTC Application Configuration
+# This is an example configuration file showing all available options
+
+# Protocol configuration
+protocol:
+  # Path to protocol JSON file
+  file: protocol.json
+
+# Serial port configuration
+serial:
+  # Serial port name (e.g., COM3 on Windows, /dev/ttyUSB0 on Linux)
+  port: COM3
+  # Baudrate (common values: 9600, 115200, 921600)
+  baudrate: 115200
+  # Auto-connect on startup
+  auto_connect: true
+
+# CAN interface configuration
+can:
+  # Enable/disable CAN interface
+  enabled: true
+  # Name of the TM message containing CAN RX frames
+  rx_message_name: can_rx
+  # Name of the TC message for CAN TX frames
+  tx_message_name: can_tx
+
+# REST API configuration
+api:
+  # Enable/disable API server
+  enabled: true
+  # Host to bind to (0.0.0.0 = all interfaces, 127.0.0.1 = localhost only)
+  host: 0.0.0.0
+  # Port to listen on
+  port: 5000
+  # Debug mode (shows detailed errors, auto-reloads on code changes)
+  debug: false
+
+# Logging configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  # Optional log file path (leave empty for console only)
+  file: tmtc_application.log

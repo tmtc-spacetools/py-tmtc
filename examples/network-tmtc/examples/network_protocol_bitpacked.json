@@ -1,0 +1,137 @@
+{
+  "protocol_name": "NetworkDemoBitPacked",
+  "version": "1.0",
+  "endianness": "big",
+  "frame": {
+    "sync_patterns": [
+      {
+        "pattern": "0xEB90",
+        "length": 2,
+        "endianness": "big"
+      }
+    ],
+    "length": {
+      "pos": 0,
+      "length": 2,
+      "type": "uint16",
+      "endianness": "big"
+    },
+    "message_id": {
+      "pos": 2,
+      "length": 1,
+      "type": "uint8"
+    }
+  },
+  "messages": {
+    "tm": {
+      "0x10": {
+        "name": "telemetry_data",
+        "length": 14,
+        "description": "Sensor telemetry data with bit-packed fields",
+        "payload": [
+          {
+            "name": "timestamp",
+            "pos": 0,
+            "length": 4,
+            "type": "uint32",
+            "unit": "seconds",
+            "description": "Unix timestamp"
+          },
+          {
+            "name": "temperature",
+            "pos": 4,
+            "length": 4,
+            "type": "float32",
+            "unit": "celsius",
+            "calibration": {
+              "type": "polynomial",
+              "coefficients": [0.0, 0.1]
+            },
+            "description": "Temperature sensor"
+          },
+          {
+            "name": "voltage",
+            "pos": 8,
+            "length": 4,
+            "type": "float32",
+            "unit": "volts",
+            "calibration": {
+              "type": "polynomial",
+              "coefficients": [0.0, 0.01]
+            },
+            "description": "Bus voltage"
+          },
+          {
+            "name": "status_byte",
+            "pos": 12,
+            "length": 1,
+            "type": "uint8",
+            "description": "Packed status byte with bit-level fields",
+            "bitfield": true,
+            "bitfields": [
+              {
+                "name": "mode",
+                "bit_offset": 4,
+                "bit_length": 4,
+                "type": "uint",
+                "description": "Operating mode (0-15) with enum interpretation",
+                "enum": {
+                  "0": "IDLE",
+                  "1": "STANDBY",
+                  "2": "ACTIVE",
+                  "3": "ERROR"
+                }
+              },
+              {
+                "name": "level",
+                "bit_offset": 2,
+                "bit_length": 2,
+                "type": "uint",
+                "description": "Power level (0-3) with enum"
+              },
+              {
+                "name": "error_flag",
+                "bit_offset": 1,
+                "bit_length": 1,
+                "type": "bool",
+                "description": "Error flag"
+              },
+              {
+                "name": "ready_flag",
+                "bit_offset": 0,
+                "bit_length": 1,
+                "type": "bool",
+                "description": "Ready flag"
+              }
+            ]
+          },
+          {
+            "name": "counters_byte",
+            "pos": 13,
+            "length": 1,
+            "type": "uint8",
+            "description": "Two 4-bit counters packed in one byte",
+            "bitfield": true,
+            "bitfields": [
+              {
+                "name": "counter_a",
+                "bit_offset": 4,
+                "bit_length": 4,
+                "type": "uint",
+                "description": "Counter A: 4-bit unsigned integer (0-15), no enum"
+              },
+              {
+                "name": "counter_b",
+                "bit_offset": 0,
+                "bit_length": 4,
+                "type": "uint",
+                "description": "Counter B: 4-bit unsigned integer (0-15), no enum"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tc": {}
+  }
+}

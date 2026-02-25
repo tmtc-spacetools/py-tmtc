@@ -1,0 +1,18 @@
+# CAN TM Receiver Configuration
+# Ready to use - just update the serial port
+
+serial:
+  port: /dev/ttyUSB0  # Change this to your serial port
+  baudrate: 115200
+  timeout: 1.0
+  auto_reconnect: true
+  buffer_size: 1048576
+
+mode:
+  framesync: true  # Use frame synchronization
+  can: true        # Extract CAN frames
+
+protocol_file: can_tm_protocol.yaml
+
+can:
+  rx_message_name: can_rx

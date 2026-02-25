@@ -1,0 +1,136 @@
+{
+  "description": "Configuration for test data generator",
+  "protocol_file": "serial_tm_protocol.json",
+  "sync_marker": "0xEB90",
+  "default_rate_hz": 10,
+
+  "messages": {
+    "sensor_data": {
+      "message_id": "0x10",
+      "enabled": true,
+      "fields": {
+        "timestamp": {
+          "type": "timestamp_ms"
+        },
+        "temperature": {
+          "type": "sinusoidal",
+          "base": 25.0,
+          "amplitude": 5.0,
+          "frequency": 0.1,
+          "noise_stddev": 0.5
+        },
+        "voltage": {
+          "type": "sinusoidal",
+          "base": 12.0,
+          "amplitude": 0.1,
+          "frequency": 2.0,
+          "noise_stddev": 0.05
+        },
+        "current": {
+          "type": "sinusoidal_abs",
+          "base": 1.0,
+          "amplitude": 0.5,
+          "frequency": 0.5,
+          "noise_stddev": 0.1
+        },
+        "pressure": {
+          "type": "sinusoidal",
+          "base": 101325.0,
+          "amplitude": 500.0,
+          "frequency": 0.05,
+          "noise_stddev": 50.0
+        },
+        "status": {
+          "type": "constant",
+          "value": 1
+        },
+        "sequence": {
+          "type": "counter",
+          "modulo": 256
+        }
+      }
+    },
+    "imu_data": {
+      "message_id": "0x20",
+      "enabled": true,
+      "rate_divider": 2,
+      "fields": {
+        "timestamp": {
+          "type": "timestamp_ms"
+        },
+        "accel_x": {
+          "type": "random_gaussian",
+          "mean": 0.0,
+          "stddev": 0.1
+        },
+        "accel_y": {
+          "type": "random_gaussian",
+          "mean": 0.0,
+          "stddev": 0.1
+        },
+        "accel_z": {
+          "type": "sinusoidal",
+          "base": 9.81,
+          "amplitude": 0.05,
+          "frequency": 0.2,
+          "noise_stddev": 0.02
+        },
+        "gyro_x": {
+          "type": "random_gaussian",
+          "mean": 0.0,
+          "stddev": 1.0
+        },
+        "gyro_y": {
+          "type": "random_gaussian",
+          "mean": 0.0,
+          "stddev": 1.0
+        }
+      }
+    },
+    "housekeeping": {
+      "message_id": "0x30",
+      "enabled": true,
+      "rate_divider": 10,
+      "fields": {
+        "cpu_temp": {
+          "type": "random_gaussian",
+          "mean": 45.0,
+          "stddev": 2.0
+        },
+        "cpu_load": {
+          "type": "random_uniform",
+          "min": 10,
+          "max": 40
+        },
+        "mem_used": {
+          "type": "random_uniform",
+          "min": 20,
+          "max": 60
+        },
+        "uptime": {
+          "type": "elapsed_seconds"
+        }
+      }
+    },
+    "status_flags": {
+      "message_id": "0x40",
+      "enabled": true,
+      "rate_divider": 5,
+      "fields": {
+        "timestamp": {
+          "type": "timestamp_ms"
+        },
+        "mode_error_byte": {
+          "type": "random_uniform",
+          "min": 0,
+          "max": 255
+        },
+        "flags_byte": {
+          "type": "random_uniform",
+          "min": 0,
+          "max": 255
+        }
+      }
+    }
+  }
+}

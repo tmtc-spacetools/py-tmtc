@@ -1,0 +1,151 @@
+{
+  "protocol_name": "simple_sensor",
+  "version": "1.0",
+  "endianness": "little",
+  
+  "frame": {
+    "sync_patterns": [
+      {
+        "pattern": "0xABCD",
+        "length": 2,
+        "endianness": "big"
+      }
+    ],
+    "message_id": {
+      "pos": 0,
+      "length": 2,
+      "type": "uint16",
+      "endianness": "little"
+    },
+    "checksum": {
+      "type": "crc16_ccitt",
+      "scope": "full_frame",
+      "position": "end"
+    }
+  },
+  
+  "messages": {
+    "tm": {
+      "0x0100": {
+        "name": "sensor_data",
+        "length": 8,
+        "description": "Temperature and pressure sensor data",
+        "payload": [
+          {
+            "type": "uint32",
+            "name": "timestamp",
+            "pos": 0,
+            "length": 4
+          },
+          {
+            "type": "int16",
+            "name": "temperature",
+            "pos": 4,
+            "length": 2,
+            "calibration": {
+              "signed": true,
+              "offset": -273.15,
+              "slope": 0.01,
+              "exp": 0,
+              "decimal": 2
+            }
+          },
+          {
+            "type": "uint16",
+            "name": "pressure",
+            "pos": 6,
+            "length": 2,
+            "calibration": {
+              "signed": false,
+              "offset": 0,
+              "slope": 0.1,
+              "exp": 0,
+              "decimal": 1
+            }
+          }
+        ]
+      },
+      "0x0101": {
+        "name": "status",
+        "length": 4,
+        "description": "System status",
+        "payload": [
+          {
+            "type": "select",
+            "name": "mode",
+            "pos": 0,
+            "length": 1,
+            "values": [
+              {"name": "idle", "value": 0},
+              {"name": "active", "value": 1},
+              {"name": "error", "value": 2}
+            ]
+          },
+          {
+            "type": "uint8",
+            "name": "error_code",
+            "pos": 1,
+            "length": 1
+          },
+          {
+            "type": "uint16",
+            "name": "cycle_count",
+            "pos": 2,
+            "length": 2
+          }
+        ]
+      }
+    },
+    "tc": {
+      "0x0200": {
+        "name": "set_mode",
+        "length": 4,
+        "description": "Set system mode",
+        "payload": [
+          {
+            "type": "select",
+            "name": "mode",
+            "pos": 0,
+            "length": 1,
+            "values": [
+              {"name": "idle", "value": 0},
+              {"name": "active", "value": 1}
+            ]
+          },
+          {
+            "type": "uint8",
+            "name": "reserved",
+            "pos": 1,
+            "length": 3
+          }
+        ]
+      },
+      "0x0201": {
+        "name": "set_threshold",
+        "length": 4,
+        "description": "Set temperature threshold",
+        "payload": [
+          {
+            "type": "int16",
+            "name": "threshold",
+            "pos": 0,
+            "length": 2,
+            "calibration": {
+              "signed": true,
+              "offset": -273.15,
+              "slope": 0.01,
+              "exp": 0,
+              "decimal": 2
+            }
+          },
+          {
+            "type": "uint16",
+            "name": "reserved",
+            "pos": 2,
+            "length": 2
+          }
+        ]
+      }
+    }
+  }
+}

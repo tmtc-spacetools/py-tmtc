@@ -1,0 +1,76 @@
+{
+  "protocol_name": "NetworkDemo",
+  "version": "1.0",
+  "endianness": "big",
+  "frame": {
+    "sync_patterns": [
+      {
+        "pattern": "0xEB90",
+        "length": 2,
+        "endianness": "big"
+      }
+    ],
+    "length": {
+      "pos": 0,
+      "length": 2,
+      "type": "uint16",
+      "endianness": "big"
+    },
+    "message_id": {
+      "pos": 2,
+      "length": 1,
+      "type": "uint8"
+    }
+  },
+  "messages": {
+    "tm": {
+      "0x10": {
+        "name": "telemetry_data",
+        "length": 13,
+        "description": "Sensor telemetry data",
+        "payload": [
+          {
+            "name": "timestamp",
+            "pos": 0,
+            "length": 4,
+            "type": "uint32",
+            "unit": "seconds",
+            "description": "Unix timestamp"
+          },
+          {
+            "name": "temperature",
+            "pos": 4,
+            "length": 4,
+            "type": "float32",
+            "unit": "celsius",
+            "calibration": {
+              "type": "polynomial",
+              "coefficients": [0.0, 0.1]
+            },
+            "description": "Temperature sensor"
+          },
+          {
+            "name": "voltage",
+            "pos": 8,
+            "length": 4,
+            "type": "float32",
+            "unit": "volts",
+            "calibration": {
+              "type": "polynomial",
+              "coefficients": [0.0, 0.01]
+            },
+            "description": "Bus voltage"
+          },
+          {
+            "name": "status",
+            "pos": 12,
+            "length": 1,
+            "type": "uint8",
+            "description": "System status flags"
+          }
+        ]
+      }
+    },
+    "tc": {}
+  }
+}

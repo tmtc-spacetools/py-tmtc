@@ -1,0 +1,152 @@
+{
+  "description": "Plot configuration for serial TM plotter",
+  "plot_fields": [
+    {
+      "name": "temperature",
+      "title": "Temperature",
+      "min": -40,
+      "max": 85,
+      "unit": "C"
+    },
+    {
+      "name": "voltage",
+      "title": "Bus Voltage",
+      "min": 0,
+      "max": 36,
+      "unit": "V"
+    },
+    {
+      "name": "current",
+      "title": "Bus Current",
+      "min": 0,
+      "max": 10,
+      "unit": "A"
+    },
+    {
+      "name": "pressure",
+      "title": "Pressure",
+      "min": 90000,
+      "max": 110000,
+      "unit": "Pa"
+    },
+    {
+      "name": "status",
+      "title": "Status Flags",
+      "min": 0,
+      "max": 255,
+      "unit": ""
+    },
+    {
+      "name": "sequence",
+      "title": "Sequence Counter",
+      "min": 0,
+      "max": 255,
+      "unit": ""
+    },
+    {
+      "name": "accel_x",
+      "title": "Acceleration X",
+      "min": -20,
+      "max": 20,
+      "unit": "m/s²"
+    },
+    {
+      "name": "accel_y",
+      "title": "Acceleration Y",
+      "min": -20,
+      "max": 20,
+      "unit": "m/s²"
+    },
+    {
+      "name": "accel_z",
+      "title": "Acceleration Z",
+      "min": -20,
+      "max": 20,
+      "unit": "m/s²"
+    },
+    {
+      "name": "gyro_x",
+      "title": "Gyro X",
+      "min": -500,
+      "max": 500,
+      "unit": "°/s"
+    },
+    {
+      "name": "gyro_y",
+      "title": "Gyro Y",
+      "min": -500,
+      "max": 500,
+      "unit": "°/s"
+    },
+    {
+      "name": "cpu_temp",
+      "title": "CPU Temperature",
+      "min": 0,
+      "max": 100,
+      "unit": "C"
+    },
+    {
+      "name": "cpu_load",
+      "title": "CPU Load",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "name": "mem_used",
+      "title": "Memory Used",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    {
+      "name": "uptime",
+      "title": "System Uptime",
+      "min": 0,
+      "max": 86400,
+      "unit": "s"
+    },
+    {
+      "name": "mode",
+      "title": "Operating Mode",
+      "min": 0,
+      "max": 15,
+      "unit": ""
+    },
+    {
+      "name": "error_code",
+      "title": "Error Code",
+      "min": 0,
+      "max": 15,
+      "unit": ""
+    },
+    {
+      "name": "power_state",
+      "title": "Power State",
+      "min": 0,
+      "max": 3,
+      "unit": ""
+    },
+    {
+      "name": "comm_state",
+      "title": "Comm State",
+      "min": 0,
+      "max": 3,
+      "unit": ""
+    },
+    {
+      "name": "sensor_enabled",
+      "title": "Sensor Enabled",
+      "min": 0,
+      "max": 1,
+      "unit": ""
+    },
+    {
+      "name": "logging_active",
+      "title": "Logging Active",
+      "min": 0,
+      "max": 1,
+      "unit": ""
+    }
+  ]
+}

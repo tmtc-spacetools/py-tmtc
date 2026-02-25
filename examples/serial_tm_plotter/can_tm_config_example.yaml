@@ -1,0 +1,40 @@
+# Example configuration for CAN TM Receiver
+# Copy this file and customize for your setup
+
+# Serial port configuration
+serial:
+  port: /dev/ttyUSB0        # Serial port name (required)
+  baudrate: 115200          # Baud rate (default: 9600)
+  timeout: 1.0              # Read timeout in seconds (default: None)
+  write_timeout: 1.0        # Write timeout in seconds (default: None)
+  auto_reconnect: true      # Automatically reconnect on disconnect (default: false)
+  buffer_size: 1048576      # Receive buffer size in bytes (default: 1MB)
+  reconnect_delay: 1.0      # Delay between reconnection attempts (default: 1.0)
+  max_reconnect_attempts: 3 # Maximum reconnection attempts, 0 = infinite (default: 3)
+
+# Processing mode configuration
+mode:
+  # Frame synchronization mode
+  # true: Use FrameSynchronizer with sync marker and length-based framing
+  # false: Raw byte pass-through to TM decoder (no buffering, no sync)
+  framesync: true
+
+  # CAN frame processing mode
+  # true: Only process 'can_rx' messages, extract CAN frames
+  # false: Process all TM messages generically (not just CAN)
+  can: true
+
+# Protocol file path (relative to this config file or absolute)
+protocol_file: can_tm_protocol.yaml
+
+# CAN-specific settings (only used when mode.can = true)
+can:
+  # Name of the CAN RX message in the protocol file
+  rx_message_name: can_rx
+
+  # Optional: Field mapping for CAN frame extraction
+  # Uncomment and customize if your protocol uses different field names
+  # field_mapping:
+  #   can_id: id
+  #   dlc: length
+  #   data: payload

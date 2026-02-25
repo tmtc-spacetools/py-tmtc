@@ -1,0 +1,91 @@
+protocol_name: CANTMDemo
+version: "1.0"
+description: CAN frame protocol over serial - ID, Length, Payload format
+endianness: big
+
+frame:
+  # No sync pattern - frames start directly with message_id
+  length:
+    pos: 0
+    length: 2
+    type: uint16
+    endianness: big
+    description: Payload length (bytes after length field, includes msg_id)
+  message_id:
+    pos: 2
+    length: 1
+    type: uint8
+    description: Message identifier
+
+messages:
+  tm:
+    "0x01":
+      name: can_rx
+      length: 13
+      description: CAN frame received from bus (ID + DLC + Data)
+      payload:
+        - name: can_id
+          pos: 0
+          length: 4
+          type: uint32
+          description: CAN identifier (standard 11-bit or extended 29-bit)
+
+        - name: dlc
+          pos: 4
+          length: 1
+          type: uint8
+          description: Data Length Code (0-8 for classic CAN, 0-64 for CAN-FD)
+
+        - name: data
+          pos: 5
+          length: 8
+          type: uint8_array
+          description: CAN data payload (8 bytes for classic CAN)
+
+    "0x02":
+      name: can_status
+      length: 8
+      description: CAN bus status information
+      payload:
+        - name: timestamp
+          pos: 0
+          length: 4
+          type: uint32
+          unit: ms
+          description: Timestamp in milliseconds
+
+        - name: rx_count
+          pos: 4
+          length: 2
+          type: uint16
+          description: Number of frames received
+
+        - name: tx_count
+          pos: 6
+          length: 2
+          type: uint16
+          description: Number of frames transmitted
+
+  tc:
+    "0x81":
+      name: can_tx
+      length: 13
+      description: CAN frame to transmit on bus
+      payload:
+        - name: can_id
+          pos: 0
+          length: 4
+          type: uint32
+          description: CAN identifier
+
+        - name: dlc
+          pos: 4
+          length: 1
+          type: uint8
+          description: Data Length Code
+
+        - name: data
+          pos: 5
+          length: 8
+          type: uint8_array
+          description: CAN data payload (8 bytes)

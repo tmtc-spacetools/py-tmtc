@@ -1,0 +1,42 @@
+# MANIFEST.in - Include additional files in the package
+
+# Include documentation
+include README.md
+include PACKAGE.md
+include LICENSE
+
+# Include example configuration files
+recursive-include examples *.yaml
+recursive-include examples *.json
+recursive-include examples *.md
+
+# Include source package
+recursive-include src *.py
+
+
+# Exclude build artifacts
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude __pycache__
+global-exclude *.so
+global-exclude .git*
+global-exclude .DS_Store
+
+# Exclude test files
+global-exclude test_*
+recursive-exclude tests *
+recursive-exclude */tests *
+
+# Exclude development files
+exclude .gitignore
+exclude .pytest_cache
+exclude .mypy_cache
+exclude .ruff_cache
+
+# Exclude submodules
+prune submodules
+
+# Exclude virtual environments
+prune .pyenv
+prune venv
+prune .venv

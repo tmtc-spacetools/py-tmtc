@@ -1,0 +1,11 @@
+# TMTC - Core Requirements
+# Install with: pip install -r requirements.txt
+#
+# Note: This installs the package in editable mode (-e) for development.
+# For production, you may want to install without -e flag.
+
+# Unified TMTC package (core + interfaces)
+-e .
+
+# Configuration support
+pyyaml>=6.0

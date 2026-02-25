@@ -1,0 +1,287 @@
+protocol_name: SerialTMDemo
+version: "1.0"
+description: Example protocol for serial TM plotter demonstration
+endianness: big
+
+frame:
+  sync_patterns:
+    - pattern: "0xEB90"
+      length: 2
+      endianness: big
+  length:
+    pos: 0
+    length: 2
+    type: uint16
+    endianness: big
+    description: Payload length (bytes after length field, includes msg_id)
+  message_id:
+    pos: 2
+    length: 1
+    type: uint8
+    description: Message identifier
+
+messages:
+  tm:
+    "0x0010":
+      name: sensor_data
+      length: 16
+      description: Sensor telemetry packet
+      payload:
+        - name: timestamp
+          pos: 0
+          length: 4
+          type: uint32
+          unit: ms
+          description: System timestamp in milliseconds
+
+        - name: temperature
+          pos: 4
+          length: 2
+          type: int16
+          unit: celsius
+          calibration:
+            slope: 0.01
+            offset: 0.0
+          description: Temperature sensor (raw * 0.01 = Celsius)
+
+        - name: voltage
+          pos: 6
+          length: 2
+          type: uint16
+          unit: volts
+          calibration:
+            slope: 0.001
+            offset: 0.0
+          description: Bus voltage (raw * 0.001 = Volts)
+
+        - name: current
+          pos: 8
+          length: 2
+          type: uint16
+          unit: amps
+          calibration:
+            slope: 0.01
+            offset: 0.0
+          description: Bus current (raw * 0.01 = Amps)
+
+        - name: pressure
+          pos: 10
+          length: 4
+          type: uint32
+          unit: Pa
+          calibration:
+            slope: 0.1
+            offset: 0.0
+          description: Pressure sensor (raw * 0.1 = Pascal)
+
+        - name: status
+          pos: 14
+          length: 1
+          type: uint8
+          description: System status flags
+
+        - name: sequence
+          pos: 15
+          length: 1
+          type: uint8
+          description: Packet sequence counter
+
+    "0x0020":
+      name: imu_data
+      length: 14
+      description: IMU sensor data packet
+      payload:
+        - name: timestamp
+          pos: 0
+          length: 4
+          type: uint32
+          unit: ms
+          description: System timestamp
+
+        - name: accel_x
+          pos: 4
+          length: 2
+          type: int16
+          unit: m/s^2
+          calibration:
+            slope: 0.001
+            offset: 0.0
+          description: X-axis acceleration
+
+        - name: accel_y
+          pos: 6
+          length: 2
+          type: int16
+          unit: m/s^2
+          calibration:
+            slope: 0.001
+            offset: 0.0
+          description: Y-axis acceleration
+
+        - name: accel_z
+          pos: 8
+          length: 2
+          type: int16
+          unit: m/s^2
+          calibration:
+            slope: 0.001
+            offset: 0.0
+          description: Z-axis acceleration
+
+        - name: gyro_x
+          pos: 10
+          length: 2
+          type: int16
+          unit: deg/s
+          calibration:
+            slope: 0.01
+            offset: 0.0
+          description: X-axis angular rate
+
+        - name: gyro_y
+          pos: 12
+          length: 2
+          type: int16
+          unit: deg/s
+          calibration:
+            slope: 0.01
+            offset: 0.0
+          description: Y-axis angular rate
+
+    "0x0030":
+      name: housekeeping
+      length: 8
+      description: Housekeeping telemetry
+      payload:
+        - name: cpu_temp
+          pos: 0
+          length: 2
+          type: int16
+          unit: celsius
+          calibration:
+            slope: 0.1
+            offset: 0.0
+          description: CPU temperature
+
+        - name: cpu_load
+          pos: 2
+          length: 1
+          type: uint8
+          unit: "%"
+          description: CPU load percentage
+
+        - name: mem_used
+          pos: 3
+          length: 1
+          type: uint8
+          unit: "%"
+          description: Memory usage percentage
+
+        - name: uptime
+          pos: 4
+          length: 4
+          type: uint32
+          unit: seconds
+          description: System uptime
+
+    "0x0040":
+      name: status_flags
+      length: 4
+      description: Packed status flags demonstrating sub-byte fields (4-bit and 2-bit values)
+      payload:
+        - name: timestamp
+          pos: 0
+          length: 2
+          type: uint16
+          unit: ms
+          description: Status timestamp
+
+        - name: mode_error_byte
+          pos: 2
+          length: 1
+          type: uint8
+          description: Two 4-bit fields packed in one byte
+          bitfield: true
+          bitfields:
+            - name: mode
+              bit_offset: 0
+              bit_length: 4
+              type: uint
+              description: Operating mode (4-bit value, 0-15)
+              enum:
+                0: IDLE
+                1: STANDBY
+                2: ACTIVE
+                3: SAFE
+                15: ERROR
+
+            - name: error_code
+              bit_offset: 4
+              bit_length: 4
+              type: uint
+              description: Error code (4-bit value, 0-15)
+
+        - name: flags_byte
+          pos: 3
+          length: 1
+          type: uint8
+          description: Mixed 2-bit and 1-bit fields packed in one byte
+          bitfield: true
+          bitfields:
+            - name: power_state
+              bit_offset: 0
+              bit_length: 2
+              type: uint
+              description: Power state (2-bit value)
+              enum:
+                0: "OFF"
+                1: STANDBY
+                2: "ON"
+                3: FAULT
+
+            - name: comm_state
+              bit_offset: 2
+              bit_length: 2
+              type: uint
+              description: Communication state (2-bit value)
+              enum:
+                0: IDLE
+                1: RX
+                2: TX
+                3: BUSY
+
+            - name: sensor_enabled
+              bit_offset: 4
+              bit_length: 1
+              type: bool
+              description: Sensor enable flag (1-bit)
+
+            - name: logging_active
+              bit_offset: 5
+              bit_length: 1
+              type: bool
+              description: Logging active flag (1-bit)
+
+            - name: reserved
+              bit_offset: 6
+              bit_length: 2
+              type: uint
+              description: Reserved bits
+
+  tc:
+    "0x0080":
+      name: set_mode
+      length: 2
+      description: Set system operating mode
+      payload:
+        - name: mode
+          pos: 0
+          length: 1
+          type: uint8
+          description: Operating mode (0=idle, 1=active, 2=safe)
+
+        - name: flags
+          pos: 1
+          length: 1
+          type: uint8
+          description: Mode flags
